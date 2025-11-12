@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Uqinu Attaqi</title>
+    <style>
+        /* --- General Styling --- */
+        :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1565c0;
+            --text-color-light: #333;
+            --bg-color-light: #ffffff;
+            --border-color-light: #e0e0e0;
+            --sidebar-bg-light: #f4f7f6;
+            
+            --text-color-dark: #f0f0f0;
+            --bg-color-dark: #212121;
+            --border-color-dark: #424242;
+            --sidebar-bg-dark: #303030;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            background: var(--bg-color-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr;
+            transition: background-color 0.3s;
+        }
+
+        /* --- Dark Mode --- */
+        body.dark-mode {
+            background-color: #121212;
+            color: var(--text-color-dark);
+        }
+        body.dark-mode .container {
+            background: var(--bg-color-dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        body.dark-mode .sidebar {
+            background: var(--sidebar-bg-dark);
+        }
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 {
+            color: #fff;
+        }
+        body.dark-mode header, body.dark-mode section h2 {
+            border-bottom-color: var(--border-color-dark);
+        }
+        body.dark-mode .date {
+            color: #9e9e9e;
+        }
+        body.dark-mode .toggle-btn {
+            background: #444;
+            color: #fff;
+        }
+
+        /* --- Layout --- */
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 320px 1fr; /* Sidebar and Main Content */
+            }
+        }
+        
+        .sidebar {
+            background: var(--sidebar-bg-light);
+            padding: 2rem;
+            transition: background-color 0.3s;
+        }
+        
+        .main-content {
+            padding: 2rem;
+        }
+
+        /* --- Header --- */
+        header {
+            grid-column: 1 / -1; /* Span full width */
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color-light);
+            position: relative;
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        header .contact-info {
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 0.5rem;
+        }
+        
+        body.dark-mode header .contact-info {
+            color: #bbb;
+        }
+        
+        /* --- Toggle Button --- */
+        .toggle-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            background: #eee;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        /* --- General Section Styling --- */
+        section {
+            margin-bottom: 1.5rem;
+        }
+        
+        section h2 {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--border-color-light);
+            padding-bottom: 0.3rem;
+            margin-bottom: 1rem;
+        }
+
+        section h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+            color: var(--text-color-light);
+        }
+
+        p, ul {
+            margin: 0.5rem 0 1rem 0;
+        }
+        
+        ul {
+            padding-left: 1.25rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Sidebar Sections --- */
+        #profile p {
+            font-size: 0.95rem;
+        }
+
+        #education .education-item {
+            margin-bottom: 1rem;
+        }
+        
+        #skills ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        #skills li {
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.4rem;
+            display: inline-block;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        body.dark-mode #skills li {
+            background: #0d47a1;
+            color: #e3f2fd;
+        }
+
+        #certification p {
+            font-size: 0.9rem;
+        }
+        #certification strong {
+            display: block;
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+        body.dark-mode #certification strong {
+            color: #64b5f6;
+        }
+
+        /* --- Main Content Sections --- */
+        .item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        
+        .item-header h3 {
+            margin-right: 1rem;
+            margin-bottom: 0;
+        }
+        
+        .date {
+            font-style: italic;
+            color: #777;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        
+        .item ul {
+            margin-top: 0.5rem;
+        }
+        
+        #achievements ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        #achievements li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        #achievements li::before {
+            content: '🏆'; /* Emoji as bullet */
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1rem;
+        }
+        
+        #achievements strong {
+            display: block;
+        }
+        
+        #achievements span {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        body.dark-mode #achievements span {
+            color: #bbb;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <button id="theme-toggle" class="toggle-btn">Mode Gelap</button>
+            <h1>Uqinu Attaqi</h1>
+            <div class="contact-info">
+                Jakarta 10640 | uattaqi@gmail.com | (+62) 81298857324
+            </div>
+        </header>
+
+        <aside class="sidebar">
+            <section id="profile">
+                <h2>Profil</h2>
+                <p>Mahasiswa Manajemen Indusri IPB University dengan ketertarikan pada bidang manajemen dan pengembangan diri. Memiliki pengalaman memimpin lebih dari 5 organisasi dan memiliki pemahaman ilmu agama yang baik.</p>
+                <p>Memiliki kemampuan berkomunkasi yang baik, memimpin dan berkolaborasi dengan tim, dan terbiasa bekerja dengan deadline ketat. Berkomitmen untuk terus belajar, bertanggung jawab, dan siap berkontribusi dengan maksimal.</p>
+            </section>
+
+            <section id="education">
+                <h2>Riwayat Pendidikan</h2>
+                <div class="education-item">
+                    <h3>Mahasiswa Semester 3 Manajemen Industri, IPB University</h3>
+                    <p>IPK: 3.74/4.00</p>
+                </div>
+            </section>
+
+            <section id="certification">
+                <h2>Sertifikasi</h2>
+                <p>
+                    <strong>7 Habits of Highly Effective New College Students</strong>
+                    Sertifikasi oleh: Dunamis Organization Services
+                    <span>(Juli - Oktober 2023)</span>
+                </p>
+            </section>
+
+            <section id="skills">
+                <h2>Kemampuan</h2>
+                <h3>Soft Skills</h3>
+                <ul>
+                    <li>Komunikasi Efektif</li>
+                    <li>Pemecahan Masalah</li>
+                    <li>Kepemimpinan</li>
+                    <li>Kecerdasan Emosional</li>
+                    <li>Manajemen Waktu</li>
+                </ul>
+                
+                <h3>Hard Skills</h3>
+                <ul>
+                    <li>Hafalan 30 Juz Al Qur'an</li>
+                    <li>Analisis Data (Excel, Word, PowerPoint)</li>
+                    <li>Pengambilan Keputusan</li>
+                    <li>Perencanaan Acara</li>
+                </ul>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            <section id="experience">
+                <h2>Pengalaman Organisasi</h2>
+
+                <div class="item">
+                    <div class="item-header">
+                        <h3>Wakil Ketua Departemen Islamic Program, Rohis Sekolah Vokasi IPB</h3>
+                        <span class="date">Agustus 2023 - Sekarang</span>
+                    </div>
+                    <ul>
+                        <li>Mengadakan kegiatan edukatif seperti Al Ghifari Mengaji, Al Kahfi-an, dan kajian rutin setiap bulan.</li>
+                        <li>Membangun hubungan baik dan bekerja sama dengan pihak internal dan eksternal.</li>
+                        <li>Memimpin tim menjalankan program-program dan memastikan mereka ikut berpartisipasi.</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <h3>Ketua Pelaksana SEMANIS Vol 2, Prodi Manajemen Industri</h3>
+                        <span class="date">Agustus 2024 - Sekarang</span>
+                    </div>
+                    <ul>
+                        <li>Memimpin anggota dengan mengkordinasikan tugas, memberikan arahan, serta menjaga hubungan antar anggota.</li>
+                        <li>Merancang konsep dan strategi acara, menyusun agenda, anggaran, serta tujuan acara.</li>
+                        <li>Membangun hubungan baik dan bekerja sama dengan pihak internal dan eksternal.</li>
+                    </ul>
+                </div>
+                
+                <div class="item">
+                    <div class="item-header">
+                        <h3>Anggota Human Resource, Manajemen Industri 60</h3>
+                        <span class="date">Januari 2024 - Sekarang</span>
+                    </div>
+                    <ul>
+                        <li>Menjadi mediator penyelesaian konflik antar anggota.</li>
+                        <li>Aktif membangun budaya organisasi yang positif.</li>
+                        <li>Melakukan evaluasi kinerja untuk memantau kontribusi serta pengembangan anggota.</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <h3>Anggota Regional DKI Jakarta, Youth Ranger Indonesia</h3>
+                        <span class="date">Oktober 2023 - Sekarang</span>
+                    </div>
+                    <ul>
+                        <li>Berkontribusi dalam kegiatan yang diadakan seperti Festival Investasi Pemuda dan Future Leader Festival.</li>
+                        <li>Aktif berkomunikasi dan berkolaborasi dengan tim.</li>
+                        <li>Aktif memberikan gagasan dan ide-ide inovatif.</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <h3>Ketua Pelaksana Kemah Rohis Nusantara, Yayasan Darul Quran Mulia</h3>
+                        <span class="date">Maret 2022</span>
+                    </div>
+                    <ul>
+                        <li>Memimpin tim dan mengkoordinasikan lebih dari 200 peserta dalam mengikuti seluruh rangkaian acara selama 3 hari.</li>
+                        <li>Berhasil menjalin kerja sama dengan 10 sponsorship dan kemitraan.</li>
+                        <li>Mengawasi seluruh operasional selama acara berlangsung, termasuk manajemen risiko, dan memastikan acara berjalan sesuai rencana.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="achievements">
+                <h2>Prestasi dan Penghargaan</h2>
+                <ul>
+                    <li>
+                        <strong>Juara 2 Lomba Essay pada Islamic Economic Competition</strong>
+                        <span>Penyelenggara: Universitas Padjajaran (November 2024)</span>
+                    </li>
+                    <li>
+                        <strong>Brand Ambassador International Youth Potential Summit (IYRS)</strong>
+                        <span>Penyelenggara: Youth Ranger Indonesia (November 2023)</span>
+                    </li>
+                    <li>
+                        <strong>Juara 3 Lomba Cerpen Islami Tingkat Nasional pada Islamic Youth Festival</strong>
+                        <span>Penyelenggara: Badan Kerohanian Islam Mahasiswa IPB (BKIM) (November 2023)</span>
+                    </li>
+                    <li>
+                        <strong>Campus Ambassador International Model United Nation (MUN) Batch 5</strong>
+                        <span>Penyelenggara: International Model United Nation (MUN) (Juli - September 2023)</span>
+                    </li>
+                    <li>
+                        <strong>Juara 1 Musabaqah Hifdzil Quran (MHQ) Cabang 3 Juz Se-Jabodetabek</strong>
+                        <span>Penyelenggara: Universitas Muhammadiyah Jakarta (April 2022)</span>
+                    </li>
+                    <li>
+                        <strong>Juara 3 Musabaqah Hifdzil Quran (MHQ) Cabang 20 Juz Tingkat Nasional</strong>
+                        <span>Penyelenggara: Yayasan Darul Quran Mulia (Desember 2021)</span>
+                    </li>
+                    <li>
+                        <strong>Juara 2 Musabaqah Hifdzil Quran (MHQ) Cabang 15 Juz Tingkat Nasional</strong>
+                        <span>Penyelenggara: Yayasan Darul Quran Mulia (Juni 2021)</span>
+                    </li>
+                    <li>
+                        <strong>Delegasi pada International Conference on Risle-I Nur and Modern Science (ICRAM)</strong>
+                        <span>Penyelenggara: Istanbul Foundation for Scine and Culture (Maret 2021)</span>
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- JavaScript for Theme Toggle ---
+        
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            
+            // Update button text
+            if (body.classList.contains('dark-mode')) {
+                themeToggleBtn.textContent = 'Mode Terang';
+            } else {
+                themeToggleBtn.textContent = 'Mode Gelap';
+            }
+        });
+
+    </script>
+</body>
+</html>
